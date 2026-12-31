@@ -730,7 +730,7 @@ psize:
     debug(job, 2, "  width=%d height=%d color=%d deep=%d=%s\n", \
 		     width, height, color, deep, color ? "CYMK" : "GRAY");
     debug(job, 2, "  paper#%d,%d=%s media=%d=%s\n", \
-		     paper, papers[paper]>>1, pname[paper], \
+		     paper, papers[paper]>>1, pname[paper/3], \
 		     (job->MediaCode >= 1+1 ? job->MediaCode-1 : job->MediaCode), \
 		     mname[job->MediaCode]);
 
