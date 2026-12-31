@@ -1134,6 +1134,7 @@ main(int argc, char *argv[])
 	case 'S': job.Color2Mono = atoi(optarg);
 		  if (job.Color2Mono < 1 || job.Color2Mono > 4)
 		      error(&job, 1, "Illegal value '%s' for -S\n", optarg);
+		  break;
 	case 'D': job.Debug = atoi(optarg); break;
 	case 'V': printf("%s\n", Version); return 0;
 	default:  usage(&job); return 1;
