@@ -1517,9 +1517,9 @@ ppd:
 	    *C1660*|*C1760*)	driver=foo2hbpl1;; \
 	    *C1700*)		driver=foo2hbpl1;; \
 	    *CP105*)		driver=foo2hbpl1;; \
-	    *6000B*|*6010N*)	driver=foo2hbpl1;; \
+	    *6000B*|*6010N*)	driver=foo2hbpl1-z1;; \
 	    *HBPL1_Printer*)	driver=foo2hbpl1;; \
-	    *HBPL1_z1_Printer*)	driver=foo2hbpl1;; \
+	    *HBPL1_z1_Printer*)	driver=foo2hbpl1-z1;; \
 	    *6015*|*1355*)	driver=foo2hbpl2;; \
 	    *C1765*)		driver=foo2hbpl2;; \
 	    *CX17*)		driver=foo2hbpl2;; \
@@ -1529,6 +1529,7 @@ ppd:
 	    *M215*)		driver=foo2hbpl2;; \
 	    *M1400*)		driver=foo2hbpl2;; \
 	    *SP_*)		driver=foo2ddst;; \
+	    *bizhub*)		driver=foo2ddst;; \
 	    *)                  driver=foo2zjs;; \
 	    esac; \
 	    echo $$driver - $$printer; \
