@@ -276,7 +276,7 @@ reset_streams(Job *job)
 void
 end_doc(Job *job, int done)
 {
-    printf("\033%%-12345X@PJL EOJ\n");
+    printf("B\033%%-12345X@PJL EOJ\n");	// RECTYPE 'B', end of job
     if (job->Model > 0 && job->PrintReset > 0 && done > 0)
 	printf("@PJL RESET\n");
     debug(job, 1, "End printer JOB.\n");
@@ -730,7 +730,7 @@ psize:
     debug(job, 2, "  width=%d height=%d color=%d deep=%d=%s\n", \
 		     width, height, color, deep, color ? "CYMK" : "GRAY");
     debug(job, 2, "  paper#%d,%d=%s media=%d=%s\n", \
-		     paper, papers[paper]>>1, pname[paper], \
+		     paper, papers[paper]>>1, pname[paper/3], \
 		     (job->MediaCode >= 1+1 ? job->MediaCode-1 : job->MediaCode), \
 		     mname[job->MediaCode]);
 
@@ -1134,6 +1134,7 @@ main(int argc, char *argv[])
 	case 'S': job.Color2Mono = atoi(optarg);
 		  if (job.Color2Mono < 1 || job.Color2Mono > 4)
 		      error(&job, 1, "Illegal value '%s' for -S\n", optarg);
+		  break;
 	case 'D': job.Debug = atoi(optarg); break;
 	case 'V': printf("%s\n", Version); return 0;
 	default:  usage(&job); return 1;
