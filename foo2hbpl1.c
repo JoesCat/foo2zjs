@@ -276,7 +276,7 @@ reset_streams(Job *job)
 void
 end_doc(Job *job, int done)
 {
-    printf("\033%%-12345X@PJL EOJ\n");
+    printf("B\033%%-12345X@PJL EOJ\n");	// RECTYPE 'B', end of job
     if (job->Model > 0 && job->PrintReset > 0 && done > 0)
 	printf("@PJL RESET\n");
     debug(job, 1, "End printer JOB.\n");
