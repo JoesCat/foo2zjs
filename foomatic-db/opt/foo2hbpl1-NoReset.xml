@@ -9,7 +9,7 @@
 	<arg_order>220</arg_order>
 	<arg_spot>A</arg_spot>
 	<arg_substitution />
-	<arg_proto> -e</arg_proto>
+	<arg_proto>-e </arg_proto>
     </arg_execution>
     <constraints>
 	<constraint sense="true">
